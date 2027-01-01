@@ -1,0 +1,32 @@
+# VoiceOps sync — keep the live VoiceOps workspace fresh on every push.
+#
+# On every push (any branch) this sends the push payload to the VoiceOps
+# Sprite, which ingests each commit as a citable event
+# (POST /api/github/webhook). Commits then show up in VoiceOps within
+# seconds and can be cited in answers ("What changed recently?").
+#
+# Required repo secrets (Settings > Secrets and variables > Actions):
+#   VOICEOPS_URL           e.g. https://voiceledger-voiceops-b3dqm.sprites.app
+#   VOICEOPS_INGEST_TOKEN  the same value as the VOICEOPS_INGEST_TOKEN
+#                          secret on the voiceledger-voiceops Sprite.
+# The token is passed only as an Authorization header and is never printed.
+name: VoiceOps sync
+
+on:
+  push:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out
+        uses: actions/checkout@v4
+      - name: Sync commits to VoiceOps
+        env:
+          VOICEOPS_URL: ${{ secrets.VOICEOPS_URL }}
+          VOICEOPS_INGEST_TOKEN: ${{ secrets.VOICEOPS_INGEST_TOKEN }}
+        run: python3 .github/scripts/voiceops_sync.py
