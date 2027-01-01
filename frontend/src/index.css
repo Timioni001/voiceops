@@ -1,0 +1,227 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:is(.dark *));
+
+/* Inter Variable, self-hosted, latin subset only (49 KB woff2). */
+@font-face {
+  font-family: "Inter Variable";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("/fonts/inter-latin-wght-normal.woff2") format("woff2");
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC,
+    U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212,
+    U+2215, U+FEFF, U+FFFD;
+}
+
+/*
+ * VoiceOps design system — "InferAI".
+ * One aesthetic, copied from the InferAI reference: pure near-black base,
+ * white primary buttons with black text, light-grey secondary text, gold
+ * reserved for the dotted globe and tiny dot accents. Geometric sans
+ * (Inter) for display and body. No blue, no purple fills, no condensed
+ * display face.
+ *
+ * Tokens are defined for light and dark. The product ships dark
+ * (<html class="dark">); light tokens exist so the system is complete.
+ */
+:root {
+  --radius: 0.75rem;
+
+  /* Light tokens (system-complete; the app ships dark). */
+  --background: #ffffff;
+  --foreground: #0a0a0a;
+  --card: #ffffff;
+  --card-foreground: #0a0a0a;
+  --popover: #ffffff;
+  --popover-foreground: #0a0a0a;
+  --primary: #0a0a0a;
+  --primary-foreground: #ffffff;
+  --secondary: #f5f5f5;
+  --secondary-foreground: #0a0a0a;
+  --muted: #f5f5f5;
+  --muted-foreground: #6b7280;
+  --accent: #f5f5f5;
+  --accent-foreground: #0a0a0a;
+  --destructive: #dc2626;
+  --destructive-foreground: #ffffff;
+  --border: #e5e5e5;
+  --input: #d4d4d4;
+  --ring: #0a0a0a;
+
+  --gold: #d4a017;
+  --gold-bright: #e8b93c;
+  --success: #16a34a;
+  --violet-dot: #a78bfa;
+}
+
+.dark {
+  --background: #0a0a0a;
+  --foreground: #fafafa;
+  --card: #111111;
+  --card-foreground: #fafafa;
+  --popover: #111111;
+  --popover-foreground: #fafafa;
+  --primary: #ffffff;
+  --primary-foreground: #0a0a0a;
+  --secondary: #161616;
+  --secondary-foreground: #e5e5e5;
+  --muted: #161616;
+  --muted-foreground: #9ca3af;
+  --accent: #1a1a1a;
+  --accent-foreground: #fafafa;
+  --destructive: #e5484d;
+  --destructive-foreground: #ffffff;
+  --border: #262626;
+  --input: #2e2e2e;
+  --ring: #ffffff;
+
+  --gold: #d4a017;
+  --gold-bright: #e8b93c;
+  --success: #22c55e;
+  --violet-dot: #a78bfa;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-gold: var(--gold);
+  --color-gold-bright: var(--gold-bright);
+  --color-success: var(--success);
+  --color-violet-dot: var(--violet-dot);
+
+  --font-sans:
+    "Inter Variable", "Inter", ui-sans-serif, system-ui, -apple-system,
+    "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-display:
+    "Inter Variable", "Inter", ui-sans-serif, system-ui, -apple-system,
+    "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-mono:
+    ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono",
+    monospace;
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 6px);
+  --radius-2xl: calc(var(--radius) + 12px);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    color-scheme: dark;
+  }
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    font-size: 16px;
+    line-height: 1.55;
+  }
+  ::selection {
+    background: var(--gold);
+    color: #0a0a0a;
+  }
+  /* Visible keyboard focus everywhere. */
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+  /* Inputs stay 16px so iOS never zooms on focus. */
+  input,
+  textarea,
+  select {
+    font-size: 1rem;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+@layer utilities {
+  /* Display type — InferAI direction: Inter, semibold, tight tracking,
+   * sentence case, tight leading. No condensed face, no uppercase. */
+  .font-display {
+    font-family: var(--font-sans);
+    font-weight: 600;
+    letter-spacing: -0.03em;
+    line-height: 1.05;
+  }
+  /* Golden halftone dots (InferAI globe): warm gold, fading out. */
+  .halftone {
+    background-image: radial-gradient(
+      circle,
+      color-mix(in srgb, var(--gold-bright) 70%, transparent) 1.1px,
+      transparent 1.4px
+    );
+    background-size: 14px 14px;
+  }
+  .halftone-fade {
+    mask-image: linear-gradient(
+      to bottom,
+      transparent 0%,
+      black 30%,
+      black 62%,
+      transparent 100%
+    );
+  }
+  /* Safe-area padding for notched phones. */
+  .safe-bottom {
+    padding-bottom: max(0.75rem, env(safe-area-inset-bottom));
+  }
+  /* Seasonal spice — gold snow over the hero globe. Remove with the
+   * flag in frontend/src/lib/seasonal.ts after 2027-01-02. Slow, gentle
+   * fall with a slight sway; hidden entirely under reduced motion. */
+  .seasonal-snow-dot {
+    position: absolute;
+    top: -8px;
+    border-radius: 9999px;
+    background: var(--gold-bright);
+    animation: seasonal-snow-fall linear infinite;
+  }
+  @keyframes seasonal-snow-fall {
+    0% {
+      top: -8px;
+      transform: translateX(0);
+    }
+    50% {
+      top: 50%;
+      transform: translateX(8px);
+    }
+    100% {
+      top: 102%;
+      transform: translateX(-4px);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .seasonal-snow {
+      display: none;
+    }
+  }
+}
